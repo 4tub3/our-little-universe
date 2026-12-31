@@ -1,1 +1,852 @@
 
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f4eddf">
+<title>OUR LITTLE UNIVERSE ♡</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Kanit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --paper:#f4eddf;
+  --paper2:#fffaf0;
+  --ink:#202b43;
+  --red:#c94b43;
+  --blue:#455c83;
+  --yellow:#e9bd61;
+  --line:#d9cdbb;
+  --muted:#8d867a;
+  --shadow:4px 5px 0 rgba(32,43,67,.12);
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  color:var(--ink);
+  background-color:var(--paper);
+  background-image:radial-gradient(#b8a991 0.65px,transparent .65px);
+  background-size:13px 13px;
+  font-family:'Kanit',sans-serif;
+}
+button,input,textarea {font:inherit}
+button {cursor:pointer}
+.hidden {display:none!important}
+.topbar {
+  height:42px;
+  background:var(--ink);
+  color:var(--paper);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 5%;
+  font:10px 'DM Mono',monospace;
+  letter-spacing:1px;
+}
+.topbar span:last-child {color:#e9bd61}
+.page {
+  width:min(1060px,92%);
+  margin:28px auto 60px;
+}
+.masthead {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid var(--ink);
+  padding:0 0 13px;
+  font:10px 'DM Mono',monospace;
+  letter-spacing:1.5px;
+}
+.logo {font-weight:500;font-size:12px}
+.logo b {color:var(--red)}
+.hero {
+  position:relative;
+  text-align:center;
+  padding:48px 12px 35px;
+}
+.eyebrow {
+  display:inline-block;
+  color:var(--red);
+  font:10px 'DM Mono',monospace;
+  letter-spacing:2px;
+  border:1px solid var(--red);
+  padding:6px 12px;
+  transform:rotate(-2deg);
+}
+h1 {
+  font:italic clamp(42px,8vw,78px)/1.05 'Playfair Display',serif;
+  margin:18px 0 10px;
+  letter-spacing:-2px;
+}
+h1 span {color:var(--red)}
+.hero p {
+  color:var(--muted);
+  font-size:13px;
+  margin:0;
+}
+.hero-sticker {
+  position:absolute;
+  right:9%;
+  top:44px;
+  font-size:37px;
+  transform:rotate(13deg);
+}
+.hero-note {
+  position:absolute;
+  left:8%;
+  bottom:26px;
+  font:italic 13px 'Playfair Display',serif;
+  color:var(--blue);
+  transform:rotate(-8deg);
+}
+.layout {
+  display:grid;
+  grid-template-columns:1fr 1.2fr;
+  gap:20px;
+  align-items:start;
+}
+.paper-card {
+  background:var(--paper2);
+  border:1px solid var(--line);
+  box-shadow:var(--shadow);
+  padding:22px;
+  position:relative;
+}
+.card-label {
+  font:10px 'DM Mono',monospace;
+  color:var(--red);
+  letter-spacing:1.5px;
+  margin-bottom:13px;
+}
+.card-title {
+  font:italic 25px 'Playfair Display',serif;
+  margin:0 0 6px;
+}
+.small {
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.7;
+}
+.field-label {
+  display:block;
+  font-size:12px;
+  margin:16px 0 6px;
+}
+input,textarea {
+  width:100%;
+  border:1px solid var(--line);
+  background:#fffdf7;
+  color:var(--ink);
+  padding:11px 12px;
+  outline:none;
+  border-radius:0;
+  font-size:13px;
+}
+input:focus,textarea:focus {border-color:var(--blue)}
+.role-row {display:flex;gap:8px}
+.role-option {
+  flex:1;
+  border:1px solid var(--line);
+  background:transparent;
+  padding:10px;
+  color:var(--ink);
+}
+.role-option.active {
+  background:var(--ink);
+  color:white;
+  border-color:var(--ink);
+}
+.btn {
+  border:1px solid var(--ink);
+  background:var(--ink);
+  color:white;
+  padding:11px 15px;
+  font-size:12px;
+  transition:.15s;
+}
+.btn:hover {transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--red)}
+.btn.red {background:var(--red);border-color:var(--red)}
+.btn.light {background:transparent;color:var(--ink)}
+.btn.full {width:100%;margin-top:13px}
+.or {
+  text-align:center;
+  color:var(--muted);
+  font:10px 'DM Mono',monospace;
+  margin:15px 0;
+}
+.notice {font-size:12px;margin-top:12px;line-height:1.6}
+.notice.error {color:var(--red)}
+.notice.good {color:#3c7958}
+.status {
+  font:10px 'DM Mono',monospace;
+  color:var(--muted);
+}
+.status:before {
+  content:"";
+  display:inline-block;
+  width:7px;height:7px;
+  border-radius:50%;
+  background:#d5a34f;
+  margin-right:7px;
+}
+.status.online:before {background:#4b986c}
+.app-grid {
+  display:grid;
+  grid-template-columns:1.35fr .85fr;
+  gap:18px;
+  margin-top:22px;
+}
+.section-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px dashed var(--line);
+  padding-bottom:10px;
+  margin-bottom:14px;
+}
+.section-head h3 {
+  font:italic 21px 'Playfair Display',serif;
+  margin:0;
+}
+.mono {font:10px 'DM Mono',monospace;color:var(--muted)}
+.room-head {
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  align-items:center;
+  flex-wrap:wrap;
+  padding:14px 16px;
+  background:var(--blue);
+  color:white;
+}
+.room-head .mono {color:#e1d9c9}
+.room-head h2 {
+  font:italic 23px 'Playfair Display',serif;
+  margin:2px 0 0;
+}
+.room-actions {display:flex;gap:7px;flex-wrap:wrap}
+.room-actions button {
+  background:transparent;
+  border:1px solid rgba(255,255,255,.6);
+  color:white;
+  padding:7px 10px;
+  font-size:10px;
+}
+.star-area {
+  height:210px;
+  background:#26344f;
+  color:#fff4db;
+  position:relative;
+  overflow:hidden;
+  border:5px solid var(--paper2);
+  outline:1px solid var(--line);
+}
+.star-area:before {
+  content:"OUR SHARED SKY";
+  position:absolute;
+  top:12px;left:14px;
+  font:9px 'DM Mono',monospace;
+  letter-spacing:2px;
+  color:#b9c2d2;
+}
+.star {
+  position:absolute;
+  transform:translate(-50%,-50%);
+  font-size:19px;
+  animation:pop .3s ease-out;
+  user-select:none;
+}
+@keyframes pop {
+  from {transform:translate(-50%,-50%) scale(0)}
+  to {transform:translate(-50%,-50%) scale(1)}
+}
+.star-controls {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-top:12px;
+}
+.star-count {font:11px 'DM Mono',monospace}
+.gift {
+  background:#f3e3c6;
+  border:1px dashed #c9a66b;
+  padding:17px;
+  text-align:center;
+  margin-top:16px;
+}
+.gift-icon {font-size:36px}
+.gift h3 {
+  font:italic 22px 'Playfair Display',serif;
+  margin:4px 0;
+}
+.gift p {font-size:11px;color:#82745e;margin:0 0 10px}
+.gift.opened {background:#f6e8e4;border-color:var(--red)}
+.countdown {
+  text-align:center;
+  padding:17px 10px;
+  background:#fffaf0;
+  border:1px solid var(--line);
+  margin-top:16px;
+}
+.countdown .number {
+  font:italic 34px 'Playfair Display',serif;
+  color:var(--red);
+  letter-spacing:2px;
+}
+.countdown .caption {
+  font:9px 'DM Mono',monospace;
+  letter-spacing:1.5px;
+  color:var(--muted);
+}
+.chat-box {
+  height:270px;
+  overflow-y:auto;
+  padding:8px 2px;
+  display:flex;
+  flex-direction:column;
+  gap:11px;
+}
+.message {max-width:88%;align-self:flex-start}
+.message.mine {align-self:flex-end;text-align:right}
+.message .who {
+  font:9px 'DM Mono',monospace;
+  color:var(--muted);
+  margin-bottom:3px;
+}
+.message .bubble {
+  display:inline-block;
+  text-align:left;
+  padding:9px 12px;
+  background:#eee6d7;
+  border:1px solid #e0d5c4;
+  font-size:13px;
+  line-height:1.55;
+  overflow-wrap:anywhere;
+}
+.message.mine .bubble {
+  background:#e9eaf0;
+  border-color:#d4d8e3;
+}
+.chat-compose {
+  display:flex;
+  gap:7px;
+  border-top:1px dashed var(--line);
+  padding-top:12px;
+}
+.chat-compose input {min-width:0}
+.chat-compose button {white-space:nowrap}
+.tape {
+  display:inline-block;
+  background:#e9bd61;
+  color:#473b2a;
+  padding:4px 9px;
+  font:9px 'DM Mono',monospace;
+  transform:rotate(-2deg);
+  margin-bottom:12px;
+}
+.footer {
+  text-align:center;
+  margin-top:34px;
+  padding-top:14px;
+  border-top:1px solid var(--line);
+  color:var(--muted);
+  font:10px 'DM Mono',monospace;
+  letter-spacing:1px;
+}
+@media(max-width:720px) {
+  .layout,.app-grid {grid-template-columns:1fr}
+  .hero {padding:40px 5px 38px}
+  .hero-sticker {right:1%;top:22px;font-size:27px}
+  .hero-note {left:1%;bottom:12px;font-size:11px}
+  .paper-card {padding:17px}
+  .room-head {align-items:flex-start}
+}
+</style>
+</head>
+
+<body>
+<div class="topbar">
+  <span>PERSONAL WEB SPACE / EST. 2026</span>
+  <span>MADE WITH A LITTLE LOVE ♡</span>
+</div>
+
+<main class="page">
+  <header class="masthead">
+    <div class="logo">OLU <b>✳</b> OUR LITTLE UNIVERSE</div>
+    <div>VOL. 01 — NEW YEAR EDITION</div>
+  </header>
+
+  <section class="hero">
+    <span class="eyebrow">A PLACE FOR TWO PEOPLE</span>
+    <h1>Our Little <span>Universe.</span></h1>
+    <p>พื้นที่เล็ก ๆ ที่มีเรื่องราวของพี่กับชั้นอยู่ในนั้น</p>
+    <div class="hero-sticker">✿</div>
+    <div class="hero-note">keep this little place forever.</div>
+  </section>
+
+  <section id="setup" class="layout">
+    <div class="paper-card">
+      <div class="card-label">01 / YOUR IDENTITY</div>
+      <h2 class="card-title">Who's here?</h2>
+      <p class="small">เลือกตัวตนของตัวเองก่อนเข้าไปในพื้นที่ของพวกเรา</p>
+
+      <div class="role-row" style="margin-top:17px">
+        <button class="role-option active" data-role="ชั้น">ชั้น</button>
+        <button class="role-option" data-role="พี่">พี่</button>
+      </div>
+
+      <label class="field-label" for="nickname">ชื่อที่อยากให้แสดง</label>
+      <input id="nickname" maxlength="24" placeholder="เช่น ชั้น / พี่">
+
+      <div class="notice" id="connection">กำลังเชื่อมต่อ...</div>
+    </div>
+
+    <div class="paper-card">
+      <div class="card-label">02 / START YOUR STORY</div>
+      <h2 class="card-title">Make a little room.</h2>
+      <p class="small">สร้างห้องใหม่แล้วส่งลิงก์ให้อีกคนเข้ามา หรือใส่รหัสห้องที่ได้รับมา</p>
+
+      <label class="field-label" for="roomName">ชื่อห้องของพวกเรา</label>
+      <input id="roomName" maxlength="40" placeholder="เช่น our little corner">
+
+      <button class="btn red full" id="createRoom">＋ CREATE A ROOM</button>
+
+      <div class="or">— OR JOIN AN EXISTING ROOM —</div>
+
+      <label class="field-label" for="roomCodeInput">รหัสห้อง</label>
+      <input id="roomCodeInput" placeholder="วางรหัสห้องที่ได้รับ">
+      <button class="btn full" id="joinRoom">ENTER THE ROOM ↗</button>
+      <div id="setupNotice" class="notice"></div>
+    </div>
+  </section>
+
+  <section id="app" class="hidden">
+    <div class="room-head">
+      <div>
+        <div class="mono">YOU ARE NOW IN</div>
+        <h2 id="roomTitle">Our little room</h2>
+        <div class="mono" id="roomCode"></div>
+      </div>
+      <div class="room-actions">
+        <button id="copyInvite">COPY INVITE LINK ↗</button>
+        <button id="leaveRoom">LEAVE ROOM</button>
+      </div>
+    </div>
+
+    <div class="app-grid">
+      <div>
+        <div class="paper-card">
+          <div class="section-head">
+            <h3>Our shared sky.</h3>
+            <span class="mono">01 — LITTLE STARS</span>
+          </div>
+          <p class="small">กดเพิ่มดาวเพื่อฝากอะไรเล็ก ๆ ไว้บนท้องฟ้าของพวกเรา</p>
+          <div class="star-area" id="starfield"></div>
+          <div class="star-controls">
+            <span class="star-count" id="starCount">0 STARS COLLECTED</span>
+            <button class="btn red" id="addStar">＋ ADD A STAR</button>
+          </div>
+        </div>
+
+        <div class="paper-card" style="margin-top:18px">
+          <div class="section-head">
+            <h3>Little conversations.</h3>
+            <span class="mono">02 — MESSAGE BOARD</span>
+          </div>
+          <div class="chat-box" id="messages"></div>
+          <form class="chat-compose" id="messageForm">
+            <input id="messageInput" maxlength="500" placeholder="เขียนอะไรสักอย่างไว้ตรงนี้...">
+            <button class="btn" type="submit">SEND ↗</button>
+          </form>
+        </div>
+      </div>
+
+      <div>
+        <div class="paper-card">
+          <span class="tape">A LITTLE SURPRISE</span>
+          <div class="gift" id="giftBox">
+            <div class="gift-icon" id="giftIcon">🎁</div>
+            <h3 id="giftTitle">A gift for us.</h3>
+            <p id="giftText">มีบางอย่างรอให้พวกเราเปิดพร้อมกัน</p>
+            <button class="btn red" id="openGift">OPEN THE GIFT</button>
+          </div>
+        </div>
+
+        <div class="countdown">
+          <div class="caption">COUNTING DOWN TO 2027</div>
+          <div class="number" id="countdown">00:00:00</div>
+          <div class="caption">A NEW PAGE, A NEW YEAR.</div>
+        </div>
+
+        <div class="paper-card" style="margin-top:18px">
+          <div class="card-label">03 / A SMALL REMINDER</div>
+          <h3 class="card-title">Dear you,</h3>
+          <p class="small">ไม่ว่าปีหน้าจะมีเรื่องอะไรเกิดขึ้น ขอให้พื้นที่เล็ก ๆ แห่งนี้เป็นที่เก็บความทรงจำดี ๆ ของพี่กับชั้นเสมอ</p>
+          <div style="text-align:right;color:var(--red);font:italic 17px 'Playfair Display',serif;margin-top:13px">— with love, ♡</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    THIS LITTLE CORNER BELONGS TO TWO PEOPLE · 2026—2027
+  </footer>
+</main>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {
+  getAuth, signInAnonymously, onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {
+  getFirestore, doc, setDoc, getDoc, updateDoc,
+  collection, addDoc, onSnapshot, serverTimestamp,
+  query, orderBy, limit
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+/* YOUR EXISTING FIREBASE PROJECT */
+const firebaseConfig = {
+  apiKey: "AIzaSyAEGmHpBmY24xE_Sg3x8Vk5Z4BS_QJLnpA",
+  authDomain: "our-little-universe-ce793.firebaseapp.com",
+  projectId: "our-little-universe-ce793",
+  storageBucket: "our-little-universe-ce793.firebasestorage.app",
+  messagingSenderId: "219263219600",
+  appId: "1:219263219600:web:8e78c8d0ecc4b84b812515",
+  measurementId: "G-ZXP92H1ZXL"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+let currentUser = null;
+let currentRoom = null;
+let currentRole = "ชั้น";
+let currentNickname = "";
+let unsubscribers = [];
+
+const $ = id => document.getElementById(id);
+const setup = $("setup");
+const roomApp = $("app");
+
+function showNotice(message, type = "") {
+  const el = $("setupNotice");
+  el.textContent = message;
+  el.className = "notice " + type;
+}
+
+function setConnection(message, online = false) {
+  $("connection").textContent = message;
+  $("connection").className = "notice " + (online ? "good" : "");
+}
+
+function stopListeners() {
+  unsubscribers.forEach(unsub => unsub());
+  unsubscribers = [];
+}
+
+function cleanText(value) {
+  return String(value ?? "").trim();
+}
+
+document.querySelectorAll(".role-option").forEach(button => {
+  button.addEventListener("click", () => {
+    currentRole = button.dataset.role;
+    document.querySelectorAll(".role-option").forEach(b => b.classList.remove("active"));
+    button.classList.add("active");
+  });
+});
+
+onAuthStateChanged(auth, user => {
+  currentUser = user;
+  if (user) setConnection("เชื่อมต่อ Firebase แล้ว ✓", true);
+});
+
+signInAnonymously(auth).catch(error => {
+  console.error(error);
+  setConnection("เชื่อมต่อไม่สำเร็จ: " + error.message);
+});
+
+async function waitForUser() {
+  if (currentUser) return currentUser;
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error("เชื่อมต่อ Firebase ไม่สำเร็จ กรุณาลองใหม่")), 12000);
+    const unsub = onAuthStateChanged(auth, user => {
+      if (user) {
+        clearTimeout(timer);
+        unsub();
+        currentUser = user;
+        resolve(user);
+      }
+    });
+  });
+}
+
+function getIdentity() {
+  currentNickname = cleanText($("nickname").value) || currentRole;
+  return currentNickname.slice(0, 24);
+}
+
+async function enterRoom(roomId, roomData) {
+  const user = await waitForUser();
+
+  await setDoc(doc(db, "rooms", roomId, "members", user.uid), {
+    uid: user.uid,
+    role: currentRole,
+    nickname: getIdentity(),
+    joinedAt: serverTimestamp()
+  }, { merge: true });
+
+  currentRoom = roomId;
+  setup.classList.add("hidden");
+  roomApp.classList.remove("hidden");
+
+  $("roomTitle").textContent = roomData.name || "Our little room";
+  $("roomCode").textContent = "ROOM ID: " + roomId;
+
+  const invite = new URL(window.location.href);
+  invite.searchParams.set("room", roomId);
+  history.replaceState({}, "", invite.toString());
+
+  startRoomListeners(roomId);
+}
+
+$("createRoom").addEventListener("click", async () => {
+  try {
+    await waitForUser();
+    const name = cleanText($("roomName").value) || "Our Little Universe";
+    const roomRef = doc(collection(db, "rooms"));
+
+    const roomData = {
+      name: name.slice(0, 40),
+      createdAt: serverTimestamp(),
+      createdBy: currentUser.uid,
+      giftOpened: false
+    };
+
+    await setDoc(roomRef, roomData);
+    await enterRoom(roomRef.id, roomData);
+  } catch (error) {
+    console.error(error);
+    showNotice("สร้างห้องไม่สำเร็จ: " + error.message, "error");
+  }
+});
+
+async function joinRoomById(roomId) {
+  try {
+    await waitForUser();
+    const cleanId = cleanText(roomId);
+    if (!cleanId) {
+      showNotice("กรุณาใส่รหัสห้องก่อน", "error");
+      return;
+    }
+
+    const roomRef = doc(db, "rooms", cleanId);
+    const roomSnap = await getDoc(roomRef);
+
+    if (!roomSnap.exists()) {
+      showNotice("ไม่พบห้องนี้ กรุณาตรวจสอบรหัสอีกครั้ง", "error");
+      return;
+    }
+
+    await enterRoom(cleanId, roomSnap.data());
+  } catch (error) {
+    console.error(error);
+    showNotice("เข้าห้องไม่สำเร็จ: " + error.message, "error");
+  }
+}
+
+$("joinRoom").addEventListener("click", () => {
+  joinRoomById($("roomCodeInput").value);
+});
+
+function startRoomListeners(roomId) {
+  stopListeners();
+
+  const roomRef = doc(db, "rooms", roomId);
+  const roomUnsub = onSnapshot(roomRef, snapshot => {
+    if (!snapshot.exists()) return;
+    const data = snapshot.data();
+    $("roomTitle").textContent = data.name || "Our little room";
+    renderGift(Boolean(data.giftOpened));
+  }, error => console.error("Room listener:", error));
+
+  unsubscribers.push(roomUnsub);
+
+  const starsRef = collection(db, "rooms", roomId, "stars");
+  const starsUnsub = onSnapshot(starsRef, snapshot => {
+    $("starCount").textContent = snapshot.size + " STARS COLLECTED";
+    const field = $("starfield");
+    field.innerHTML = "";
+
+    snapshot.forEach(item => {
+      const data = item.data();
+      const star = document.createElement("span");
+      star.className = "star";
+      star.textContent = "✦";
+      star.style.left = (data.x || 50) + "%";
+      star.style.top = (data.y || 50) + "%";
+      star.style.color = data.color || "#f6d68c";
+      star.title = data.nickname || "a little star";
+      field.appendChild(star);
+    });
+  }, error => console.error("Stars listener:", error));
+
+  unsubscribers.push(starsUnsub);
+
+  const messagesRef = collection(db, "rooms", roomId, "messages");
+  const messagesQuery = query(messagesRef, orderBy("createdAt", "asc"), limit(100));
+
+  const messagesUnsub = onSnapshot(messagesQuery, snapshot => {
+    const container = $("messages");
+    container.innerHTML = "";
+
+    snapshot.forEach(item => {
+      const data = item.data();
+      const wrapper = document.createElement("div");
+      wrapper.className = "message" + (data.uid === currentUser.uid ? " mine" : "");
+
+      const who = document.createElement("div");
+      who.className = "who";
+      who.textContent = (data.nickname || data.role || "someone") + " · " + (data.role || "");
+
+      const bubble = document.createElement("div");
+      bubble.className = "bubble";
+      bubble.textContent = data.text || "";
+
+      wrapper.append(who, bubble);
+      container.appendChild(wrapper);
+    });
+
+    container.scrollTop = container.scrollHeight;
+  }, error => console.error("Messages listener:", error));
+
+  unsubscribers.push(messagesUnsub);
+}
+
+$("addStar").addEventListener("click", async () => {
+  if (!currentRoom || !currentUser) return;
+  try {
+    const colors = ["#f6d68c", "#f4a49a", "#d4d9ee", "#fff2d0", "#b8d1c2"];
+    await addDoc(collection(db, "rooms", currentRoom, "stars"), {
+      uid: currentUser.uid,
+      nickname: currentNickname,
+      x: 8 + Math.random() * 84,
+      y: 18 + Math.random() * 72,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      createdAt: serverTimestamp()
+    });
+  } catch (error) {
+    alert("เพิ่มดาวไม่สำเร็จ: " + error.message);
+  }
+});
+
+$("messageForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  if (!currentRoom || !currentUser) return;
+
+  const input = $("messageInput");
+  const text = cleanText(input.value);
+  if (!text) return;
+
+  input.value = "";
+
+  try {
+    await addDoc(collection(db, "rooms", currentRoom, "messages"), {
+      uid: currentUser.uid,
+      role: currentRole,
+      nickname: currentNickname,
+      text: text.slice(0, 500),
+      createdAt: serverTimestamp()
+    });
+  } catch (error) {
+    alert("ส่งข้อความไม่สำเร็จ: " + error.message);
+    input.value = text;
+  }
+});
+
+function renderGift(opened) {
+  const box = $("giftBox");
+  box.classList.toggle("opened", opened);
+  $("giftIcon").textContent = opened ? "💌" : "🎁";
+  $("giftTitle").textContent = opened ? "A little wish for us." : "A gift for us.";
+  $("giftText").textContent = opened
+    ? "ขอให้ปีใหม่นี้มีเรื่องดี ๆ เกิดขึ้นกับพี่และชั้นนะ ♡"
+    : "มีบางอย่างรอให้พวกเราเปิดพร้อมกัน";
+  $("openGift").textContent = opened ? "OPENED TOGETHER ♡" : "OPEN THE GIFT";
+  $("openGift").disabled = opened;
+}
+
+$("openGift").addEventListener("click", async () => {
+  if (!currentRoom) return;
+  try {
+    await updateDoc(doc(db, "rooms", currentRoom), {
+      giftOpened: true
+    });
+  } catch (error) {
+    alert("เปิดกล่องของขวัญไม่สำเร็จ: " + error.message);
+  }
+});
+
+$("copyInvite").addEventListener("click", async () => {
+  const invite = new URL(window.location.href);
+  invite.searchParams.set("room", currentRoom);
+
+  try {
+    await navigator.clipboard.writeText(invite.toString());
+    $("copyInvite").textContent = "COPIED ✓";
+    setTimeout(() => $("copyInvite").textContent = "COPY INVITE LINK ↗", 1800);
+  } catch {
+    prompt("คัดลอกลิงก์นี้เพื่อเชิญอีกคน", invite.toString());
+  }
+});
+
+$("leaveRoom").addEventListener("click", () => {
+  stopListeners();
+  currentRoom = null;
+  roomApp.classList.add("hidden");
+  setup.classList.remove("hidden");
+
+  const cleanUrl = new URL(window.location.href);
+  cleanUrl.searchParams.delete("room");
+  history.replaceState({}, "", cleanUrl.toString());
+});
+
+function updateCountdown() {
+  const target = new Date("2027-01-01T00:00:00+07:00").getTime();
+  const now = Date.now();
+  const distance = target - now;
+
+  if (distance <= 0) {
+    $("countdown").textContent = "HAPPY NEW YEAR!";
+    return;
+  }
+
+  const days = Math.floor(distance / 86400000);
+  const hours = Math.floor((distance % 86400000) / 3600000);
+  const minutes = Math.floor((distance % 3600000) / 60000);
+  const seconds = Math.floor((distance % 60000) / 1000);
+
+  $("countdown").textContent = days > 0
+    ? `${days}d ${String(hours).padStart(2,"0")}:${String(minutes).padStart(2,"0")}:${String(seconds).padStart(2,"0")}`
+    : `${String(hours).padStart(2,"0")}:${String(minutes).padStart(2,"0")}:${String(seconds).padStart(2,"0")}`;
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+/* Automatically fill the room code when opened from an invite link */
+const inviteRoom = new URLSearchParams(window.location.search).get("room");
+if (inviteRoom) {
+  $("roomCodeInput").value = inviteRoom;
+  $("setupNotice").textContent = "พบลิงก์เชิญแล้ว! เลือกตัวตนแล้วกด ENTER THE ROOM ได้เลย";
+}
+
+/* Set a default display name */
+$("nickname").value = "ชั้น";
+</script>
+</body>
+</html>
+
